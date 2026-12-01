@@ -18,9 +18,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	unsigned int i;
 
 	if (idx == 0)
-	{
 		return (add_dnodeint(h, n));
-	}
 	for (i = 0; i < idx - 1 && tmp != NULL; i++)
 	{
 		tmp = tmp->next;
@@ -36,5 +34,6 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	new->prev = tmp;
 	new->next = tmp->next;
 	tmp->next->prev = new;
+	tmp->next = new;
 	return (new);
 }
