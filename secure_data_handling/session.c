@@ -13,7 +13,7 @@ session_t *session_create(const char *id, unsigned int uid, const unsigned char 
 	s->data = NULL;
 	s->data_len = 0;
 	s->uid = uid;
-	if (s->id != NULL)
+	if (id != NULL)
 	{
 		s->id = malloc(strlen(id) + 1);
 		if (s->id == NULL)
